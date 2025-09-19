@@ -1,0 +1,402 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+
+		<title>Research Portfolio Presentation</title>
+
+		<!-- Reveal.js Core CSS -->
+		<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.3.1/reveal.min.css">
+		<!-- Theme for a clean, academic look -->
+		<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.3.1/theme/white.min.css">
+		<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.1.1/css/all.min.css">
+
+
+		<style>
+			/* Custom styles for a more polished academic feel */
+			.reveal .slides h1, .reveal .slides h2, .reveal .slides h3 {
+				text-transform: none; /* Keep titles in their original case */
+				color: #2c3e50; /* A darker, professional blue-gray */
+			}
+			.reveal .slides section img {
+				margin: 15px 0px;
+				background: rgba(255, 255, 255, 0.12);
+				border: 4px solid #dee2e6; /* Light gray border for images */
+				box-shadow: 0 0 10px rgba(0, 0, 0, 0.15);
+				max-height: 350px;
+			}
+			.reveal .slides .theme-intro h2 {
+				background-color: #2c3e50;
+				color: #ffffff;
+				padding: 20px;
+				border-radius: 8px;
+			}
+			.reveal .slides ul {
+				list-style-type: none; /* Remove default bullets */
+				padding-left: 0;
+			}
+			.reveal .slides li {
+				background: url('data:image/svg+xml;charset=UTF-8,<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="%233498db" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="m9 12 2 2 4-4"></path></svg>') no-repeat 0 50%;
+				padding-left: 40px; /* Space for the custom icon */
+				margin-bottom: 15px; /* Spacing between list items */
+				font-size: 0.9em;
+				text-align: left; /* Ensure lists are left-aligned */
+			}
+			.split-content {
+				display: flex;
+				align-items: center;
+				gap: 20px;
+			}
+			.split-content .text-content {
+				flex: 1;
+			}
+			.split-content .image-content {
+				flex: 1;
+			}
+			#applications-overview p {
+				font-size: 0.8em;
+			}
+			
+			/* This rule creates a "footer" area on every slide for the buttons and responses */
+			.reveal .slides section {
+				box-sizing: border-box;
+				padding-bottom: 100px !important; 
+			}
+
+			/* Gemini API Feature Styles */
+			.gemini-btn {
+				position: absolute; 
+				bottom: 20px; 
+				background-color: #2c3e50;
+				color: white;
+				border: none;
+				padding: 10px 20px;
+				border-radius: 25px;
+				cursor: pointer;
+				font-size: 0.6em;
+				transition: all 0.2s ease-in-out;
+				box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+				z-index: 10;
+			}
+			
+			.gemini-btn.btn-right {
+				right: 80px;
+			}
+			
+			.gemini-btn.btn-left {
+				left: 20px;
+			}
+
+			.gemini-btn:hover {
+				background-color: #3498db;
+				transform: translateY(-2px);
+				box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+			}
+
+			.api-response {
+				position: absolute;
+				bottom: 80px; /* Position it above the buttons */
+				left: 20px;
+				right: 20px;
+				font-size: 0.65em;
+				background-color: #eef7ff;
+				border-left: 4px solid #3498db;
+				padding: 15px;
+				border-radius: 4px;
+				text-align: left;
+				z-index: 5;
+			}
+		</style>
+	</head>
+	<body>
+		<div class="reveal">
+			<div class="slides">
+				<!-- Title Slide -->
+				<section>
+					<h1>Molecular Mechanisms in Health and Disease</h1>
+					<h3>A Research Portfolio</h3>
+					<p>By Todd Dorsett</p>
+				</section>
+
+				<!-- Theme 1 Intro -->
+				<section class="theme-intro">
+					<h2>Theme 1: The Genetic Toolkit</h2>
+					<p>Engineering & Regulating the Genome</p>
+				</section>
+
+				<!-- Slide: RNAi -->
+				<section>
+					<h2>RNA Interference (RNAi) in <em>C. elegans</em></h2>
+					<div class="split-content">
+						<div class="text-content">
+							<ul>
+								<li>A natural mechanism for gene silencing triggered by double-stranded RNA (dsRNA).</li>
+								<li>Functions as a primitive immune system against viruses and "jumping genes" (transposons).</li>
+							</ul>
+						</div>
+						<div class="image-content">
+							<img src="https://i.imgur.com/hFBb1pe.jpg" alt="RNAi Pathway Diagram">
+						</div>
+					</div>
+				</section>
+
+				<section>
+					<h3>RNAi: Core Machinery & Legacy</h3>
+					<ul>
+						<li>The <strong>Dicer</strong> enzyme acts as molecular scissors, chopping dsRNA into small interfering RNAs (siRNAs).</li>
+						<li>These siRNAs are loaded into the <strong>RISC complex</strong>, which then targets and destroys complementary messenger RNA.</li>
+						<li>In the worm, this silencing signal can be amplified and spread throughout the organism.</li>
+						<li>This can lead to <strong>heritable, epigenetic changes</strong> passed down through generations.</li>
+					</ul>
+					<button class="gemini-btn btn-right" data-prompt="Explain the core machinery of RNAi, including Dicer and RISC, in simple terms.">✨ Simplify Topic</button>
+				</section>
+
+				<!-- Slide: CRISPR -->
+				<section>
+					<h2>CRISPR/Cas9 Plasmid Design</h2>
+					<div class="split-content">
+						<div class="text-content">
+							<ul>
+								<li>An engineered system, adapted from bacteria, for making precise, permanent edits to DNA.</li>
+								<li>It uses a guide RNA (gRNA) to direct the Cas9 "molecular scissors" to an exact location in the genome.</li>
+								<li>Unlike RNAi, CRISPR creates stable, heritable changes to the DNA.</li>
+							</ul>
+						</div>
+						<div class="image-content">
+							<img src="https://i.imgur.com/zJoVrEv.png" alt="CRISPR-Cas9 Complex">
+						</div>
+					</div>
+				</section>
+
+				<section>
+					<h3>CRISPR: The Key to Targeting</h3>
+					<ul>
+						<li>The Cas9 enzyme requires a specific, short DNA sequence called a <strong>PAM site</strong> (e.g., NGG) to bind and cut.</li>
+						<li>This requirement constrains where edits can be made, but PAM sites are very common in most genomes.</li>
+						<li>Proper guide RNA design is critical for success, with specific motifs (like a 3' GG) greatly enhancing efficiency.</li>
+						<li>CRISPR's ability to create permanent knockouts makes it a powerful tool for studying gene function.</li>
+					</ul>
+					<button class="gemini-btn btn-right" data-prompt="Explain why the PAM site is critical for CRISPR/Cas9 function and what happens if it is not present.">✨ Simplify Topic</button>
+				</section>
+
+				<!-- Theme 2 Intro -->
+				<section class="theme-intro">
+					<h2>Theme 2: The Molecular Basis of Disease</h2>
+				</section>
+
+				<!-- Sub-Theme: Cancer Biology Intro -->
+				<section>
+					<h3>Sub-Theme: Cancer Biology</h3>
+					<h2>Dysregulating the Cell Cycle</h2>
+					<p>Cancer is a disease of uncontrolled cell growth, which can arise from breaking the cell's finely tuned control system in different ways.</p>
+				</section>
+				
+				<section>
+					<h4>Cancer Mechanism 1: Loss of a "Brake"</h4>
+					<h3>RB1 & Retinoblastoma</h3>
+					<ul>
+						<li>The RB1 gene is a classic <strong>tumor suppressor</strong>. Its protein product, pRb, acts as a critical brake on the cell cycle.</li>
+						<li>Following Knudson's "two-hit hypothesis," mutations that destroy both copies of the RB1 gene completely remove this brake.</li>
+						<li>Without the pRb brake, cells advance uncontrollably through division, leading to cancer.</li>
+					</ul>
+					<button class="gemini-btn btn-right" data-prompt="Explain Knudson's 'two-hit hypothesis' using a simple analogy.">✨ Simplify Topic</button>
+				</section>
+
+				<section>
+					<h4>Cancer Mechanism 2: A Stuck "Accelerator"</h4>
+					<h3>AR-V7 & Prostate Cancer</h3>
+					<ul>
+						<li>The Androgen Receptor (AR) normally requires a hormone signal to promote cell growth.</li>
+						<li>Through alternative splicing, cancer cells create the <strong>AR-V7 variant</strong>, which lacks the hormone-binding part.</li>
+						<li>This makes AR-V7 "constitutively active"—it is always on, relentlessly driving cell growth and making the cancer resistant to therapies that block hormones.</li>
+					</ul>
+					<button class="gemini-btn btn-right" data-prompt="Explain what 'constitutively active' means in the context of AR-V7 and why it is a problem for cancer therapy.">✨ Simplify Topic</button>
+				</section>
+				
+				<!-- Sub-Theme: Inflammation & Tissue Repair Intro -->
+				<section>
+					<h3>Sub-Theme: Inflammation & Tissue Repair</h3>
+					<h2>Healing vs. Scarring</h2>
+					<p>The body's response to injury can either lead to successful healing and resolution or a destructive cycle of chronic disease.</p>
+				</section>
+
+				<section>
+					<h4>Tissue Repair Case 1: An Acute, Reversible Attack</h4>
+					<h3>Lupus Myocarditis</h3>
+					<ul>
+						<li>A severe autoimmune response where the body's own immune system attacks the heart muscle.</li>
+						<li>Damage is driven by <strong>immune complexes</strong> and activation of the <strong>complement system</strong>, causing massive but acute inflammation.</li>
+						<li>This case demonstrates that even life-threatening inflammation can be fully resolved with treatment that suppresses the immune system, allowing the tissue to heal.</li>
+					</ul>
+					<button class="gemini-btn btn-right" data-prompt="Explain how immune complexes and the complement system cause damage in a disease like lupus, but keep it simple.">✨ Simplify Topic</button>
+				</section>
+
+				<section>
+					<h4>Tissue Repair Case 2: A Chronic, Scarring Process</h4>
+					<h3>Pulmonary Fibrosis</h3>
+					<ul>
+						<li>A disease where the healing process fails to shut off, leading to progressive lung scarring (fibrosis).</li>
+						<li>Key cells called <strong>myofibroblasts</strong> become persistently active, continually depositing scar tissue.</li>
+						<li>Molecular signals like the transcription factor <strong>ATF4</strong> can promote this pro-scarring state, representing a shift from a healing response to a chronic, destructive disease.</li>
+					</ul>
+					<button class="gemini-btn btn-right" data-prompt="Using a simple analogy, explain the difference between a normal healing response and the chronic scarring seen in fibrosis.">✨ Simplify Topic</button>
+				</section>
+				
+				<!-- Theme 3 Intro -->
+				<section class="theme-intro">
+					<h2>Theme 3: Applications Across Biology</h2>
+				</section>
+
+				<!-- Slide: Applications Overview -->
+				<section>
+					<h2>Physiology, Immunology & Ecology</h2>
+					<div id="applications-overview" style="display: flex; justify-content: space-around; align-items: center; text-align: center;">
+						<div>
+							<img src="https://i.imgur.com/NwRfexJ.jpeg" alt="Synapse Diagram" style="max-height: 250px;">
+							<p><strong>Neurophysiology:</strong><br>Examining the fundamental mechanisms of neurotransmitter release.</p>
+						</div>
+						<div>
+							<img src="https://i.imgur.com/aL33tQi.jpeg" alt="Medicinal Mushrooms" style="max-height: 250px;">
+							<p><strong>Applied Immunology:</strong><br>Using natural compounds to boost immune responses in aquaculture.</p>
+						</div>
+						<div>
+							<img src="https://i.imgur.com/1LXClCt.jpeg" alt="Mangrove Forest" style="max-height: 250px;">
+							<p><strong>Ecology:</strong><br>Quantifying the climate benefits of habitat restoration through "Blue Carbon".</p>
+						</div>
+					</div>
+				</section>
+
+				<!-- Synthesis & Discussion Intro -->
+				<section class="theme-intro">
+					<h2>Portfolio Synthesis</h2>
+					<p>Critical Thinking & Discussion</p>
+				</section>
+
+				<!-- Discussion Question 1 -->
+				<section>
+					<h2>Connecting Cancer Mechanisms</h2>
+					<p>My work on RB1 (loss of a "brake") and AR-V7 (a stuck "accelerator") shows two distinct paths to cancer.</p>
+					<h3 style="color: #3498db;">Discussion Question:</h3>
+					<p><em>How do these opposite molecular events—one a loss of function, the other a gain of function—both converge on the common outcome of uncontrolled cell growth?</em></p>
+				</section>
+				
+				<!-- Discussion Question 2 -->
+				<section>
+					<h2>Linking Inflammation and Fibrosis</h2>
+					<p>My case studies show how tissue injury can either resolve (Lupus Myocarditis) or become a chronic, scarring disease (Pulmonary Fibrosis).</p>
+					<h3 style="color: #3498db;">Discussion Question:</h3>
+					<p><em>What molecular signals, such as those involving ATF4 or the complement system, might act as the "switch" that determines whether an initial injury heals or transitions into progressive fibrosis?</em></p>
+				</section>
+
+				<!-- Discussion Question 3 -->
+				<section>
+					<h2>Applying the Genetic Toolkit</h2>
+					<p>My research on RNAi (temporary knockdown) and CRISPR (permanent knockout) highlights two powerful but different tools for studying gene function.</p>
+					<h3 style="color: #3498db;">Discussion Question:</h3>
+					<p><em>When studying a gene like ATF4 in fibrosis, in what scenario would a permanent CRISPR knockout be the necessary tool, versus when would a temporary RNAi knockdown be sufficient to answer the scientific question?</em></p>
+				</section>
+
+				<!-- Final Slide -->
+				<section>
+					<h2>Thank You</h2>
+					<h3>Questions & Discussion</h3>
+					<button class="gemini-btn btn-left" data-prompt="Based on a portfolio covering gene editing (RNAi/CRISPR), cancer biology (RB1/AR-V7), inflammation (Lupus/Fibrosis), and applied biology (neurophysiology, immunology, ecology), generate three innovative, interdisciplinary future research questions. For each, provide a brief rationale.">✨ Suggest Future Research</button>
+				</section>
+
+			</div>
+		</div>
+
+		<!-- Reveal.js Core JS -->
+		<script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.3.1/reveal.js"></script>
+		<!-- Gemini API and App Logic -->
+		<script>
+			// --- Gemini API Call Function ---
+			async function callGeminiAPI(prompt, systemPrompt = "") {
+				const apiKey = ""; // API Key is handled by the environment, leave empty.
+				const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-05-20:generateContent?key=${apiKey}`;
+
+				const payload = {
+					contents: [{ parts: [{ text: prompt }] }],
+				};
+				if (systemPrompt) {
+					payload.systemInstruction = { parts: [{ text: systemPrompt }] };
+				}
+
+				try {
+					const response = await fetch(apiUrl, {
+						method: 'POST',
+						headers: { 'Content-Type': 'application/json' },
+						body: JSON.stringify(payload)
+					});
+
+					if (!response.ok) {
+						throw new Error(`API Error: ${response.status}`);
+					}
+					
+					const result = await response.json();
+					const candidate = result.candidates?.[0];
+
+					if (candidate && candidate.content?.parts?.[0]?.text) {
+						return candidate.content.parts[0].text;
+					} else {
+						return "Sorry, I couldn't generate a response.";
+					}
+
+				} catch (error) {
+					console.error('Error calling Gemini API:', error);
+					return `An error occurred: ${error.message}.`;
+				}
+			}
+
+			// --- Main Function to Handle Button Clicks ---
+			function setupGeminiButtons() {
+				document.querySelectorAll('.gemini-btn').forEach(button => {
+					button.addEventListener('click', async (event) => {
+						event.preventDefault();
+						event.stopPropagation();
+						
+						const prompt = button.dataset.prompt;
+						if (!prompt) return;
+
+						const slide = button.closest('section');
+						let responseBox = slide.querySelector('.api-response');
+
+						if (!responseBox) {
+							responseBox = document.createElement('div');
+							responseBox.className = 'api-response';
+							slide.appendChild(responseBox);
+						}
+						
+						responseBox.style.display = 'block';
+						responseBox.innerHTML = '<em><i class="fas fa-spinner fa-spin"></i> Thinking...</em>';
+						button.disabled = true;
+
+						const systemPrompt = "You are a science communicator. Explain the following complex biological concepts in simple, clear terms that a high school student could easily understand. Use analogies where helpful. Do not start with 'Of course' or any preamble. Just provide the explanation.";
+						const responseText = await callGeminiAPI(prompt, systemPrompt);
+
+						let htmlContent = responseText
+							.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
+							.replace(/\n/g, '<br>');
+
+						responseBox.innerHTML = htmlContent;
+						button.disabled = false;
+					});
+				});
+			}
+
+			// --- Initialize Reveal.js and then set up our custom buttons ---
+			Reveal.initialize({
+				hash: false, 
+				margin: 0.1, 
+			});
+			
+			// Wait for Reveal to be ready before attaching event listeners
+			Reveal.on('ready', event => {
+				setupGeminiButtons();
+			});
+
+		</script>
+	</body>
+</html>
+
